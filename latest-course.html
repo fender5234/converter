@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <title>Актуальный курс валют на сегодня</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      function CBR_XML_Daily_Ru(rates) {
+        function trend(current, previous) {
+          if (current > previous) return " ▲";
+          if (current < previous) return " ▼";
+          return "";
+        }
+
+        var USDrate = rates.Valute.USD.Value.toFixed(4).replace(".", ",");
+        var USD = document.getElementById("USD");
+        USD.innerHTML = USD.innerHTML.replace("00,0000", USDrate);
+        USD.innerHTML += trend(
+          rates.Valute.USD.Value,
+          rates.Valute.USD.Previous
+        );
+
+        var EURrate = rates.Valute.EUR.Value.toFixed(4).replace(".", ",");
+        var EUR = document.getElementById("EUR");
+        EUR.innerHTML = EUR.innerHTML.replace("00,0000", EURrate);
+        EUR.innerHTML += trend(
+          rates.Valute.EUR.Value,
+          rates.Valute.EUR.Previous
+        );
+
+        var BYNrate = rates.Valute.BYN.Value.toFixed(4).replace(".", ",");
+        var BYN = document.getElementById("BYN");
+        BYN.innerHTML = BYN.innerHTML.replace("00,0000", BYNrate);
+        BYN.innerHTML += trend(
+          rates.Valute.BYN.Value,
+          rates.Valute.BYN.Previous
+        );
+      }
+    </script>
+    <link rel="dns-prefetch" href="https://www.cbr-xml-daily.ru/" />
+    <script src="//www.cbr-xml-daily.ru/daily_jsonp.js" async></script>
+  </head>
+  <body>
+    <header>
+      <h1>Актуальный курс валют на сегодня</h1>
+    </header>
+    <main>
+      <div class="wrapper-valute">
+        <ul class="list-group">
+          <li class="list-group-item">
+            <div id="USD">Доллар США $ — 00,0000 руб.</div>
+          </li>
+          <li class="list-group-item">
+            <div id="EUR">Евро € — 00,0000 руб.</div>
+          </li>
+          <li class="list-group-item">
+            <div id="BYN">Белорусский рубль — 00,0000 руб.</div>
+          </li>
+        </ul>
+        <a href="./index.html" target="_blank">Перейти на страницу конвертера</a>
+      </div>
+    </main>
+  </body>
+</html>

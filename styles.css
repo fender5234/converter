@@ -1,0 +1,82 @@
+html {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  padding: 20px 30px;
+  background-color: #742ffa;
+  color: #ffffff;
+  text-align: center;
+}
+
+.wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  height: calc(100vh - 96px);
+}
+
+.wrapper-valute {
+  padding: 30px 20px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  height: calc(100vh - 96px);
+}
+
+.wrapper-inner {
+  display: flex;
+  gap: 20px;
+}
+
+input[type="number"] {
+  font-size: 48px;
+  padding: 30px;
+}
+
+.input-group-text {
+  font-size: 48px;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+
+ul {
+ list-style: none;
+}
+
+.list-group-item {
+  font-size: 24px;
+}
+
+a {
+  display: block;
+  padding: 20px;
+  font-size: 20px;
+  text-decoration: none;
+  text-align: center;
+}
+
+.form-select {
+  padding: 5px 20px 5px 5px;
+  flex: none !important;
+  width: fit-content!important;
+  font-size: 24px !important;
+  text-align: center;
+}

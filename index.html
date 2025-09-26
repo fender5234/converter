@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Конвертер валют</title>
+  </head>
+  <body>
+    <header>
+      <h1>Конвертер валют</h1>
+    </header>
+    <div class="wrapper">
+      <div class="wrapper-inner">
+        <div class="input-group mb-3">
+          <select class="form-select" aria-label="Default select example" name="select" id="select">
+            <option value="1" selected>Доллар</option>
+            <option value="2">Евро</option>
+            <option value="3">Белорусский рубль</option>
+          </select>
+          <input
+            name="ruble"
+            type="number"
+            class="form-control"
+            aria-label="Dollar amount (with dot and two decimal places)"
+            min="0"
+            id="dollar"
+          />
+        </div>
+        <div class="input-group mb-3">
+          <span class="input-group-text">₽</span>
+          <input
+            name="ruble"
+            type="number"
+            class="form-control"
+            aria-label="Dollar amount (with dot and two decimal places)"
+            min="0"
+            id="ruble"
+          />
+        </div>
+      </div>
+      <a href="./latest-course.html" target="_blank"
+        >Перейти на страницу курса валют</a
+      >
+    </div>
+    <script src="./money.js"></script>
+    <script src="./index.js"></script>
+  </body>
+</html>
